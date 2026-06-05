@@ -1,0 +1,34 @@
+<!-- nav.html -->
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top">
+  <div class="container">
+    <!-- Marque / nom du blog -->
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}">Mon Blog</a>
+
+    <!-- Bouton hamburger pour mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Éléments affichés sur les grands écrans -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/">Administration</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Barre de recherche (optionnelle) -->
+      <form class="d-flex" role="search" action="/recherche/" method="get">
+        <input class="form-control me-2" type="search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+        <button class="btn btn-outline-light" type="submit">🔍</button>
+      </form>
+    </div>
+  </div>
+</nav>
